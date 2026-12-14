@@ -1,5 +1,13 @@
 # JMindOps
 
+> **JMindOps** is an open-source AI agent platform for intelligent operations and knowledge collaboration, built around three engineering problems: **governability, recoverability, and evaluability**.
+>
+> It implements a controlled ReAct loop on Spring AI with dynamic agent assembly, hybrid-retrieval RAG (BGE-M3 vectors + BM25, fused with RRF, optional reranking), human approval for sensitive tools, and SSE streaming. Every generation is modeled as a durable task: idempotency keys, after-commit dispatch, Redis single-flight, recovery scanning, step checkpoints, and an execution ledger handle duplicate requests, process crashes, and lost events without blind retries or duplicated side effects.
+>
+> Evaluation is built in, not bolted on: a frozen 100-question RAG benchmark (hybrid + rerank reaches 88.75% HitRate@3 vs. 72.50% for vector-only) and a 100-case AgentEval suite scored deterministically from sanitized traces.
+
+> Stack: Java 17 / Spring Boot 3.5 / Spring AI, React 19 + TypeScript, PostgreSQL + pgvector + ParadeDB, Redis, Docker Compose.
+
 JMindOps 不是一个只会“接模型、套聊天页面”的 Agent Demo，而是一个围绕 **可治理、可恢复、可评测** 三个工程问题构建的智能运维与知识协同平台。
 
 它使用 Spring AI 实现可控的 ReAct 单步循环，支持动态 Agent 装配、混合检索 RAG、敏感工具审批和 SSE 流式交互；同时把每轮生成建模为持久任务，用幂等键、事务后派发、Redis single-flight 和恢复扫描处理重复请求、进程中断与事件丢失。V8 进一步把路由、每轮思考和工具调用保存为脱敏 Trace；V10～V11 引入 PostgreSQL Durable Document Index Task 实现高可用异步文档解析与分块索引；V12 进一步实现 Agent Step Checkpoint、Execution Ledger、WAITING_APPROVAL 挂起以及原位恢复（Same-Generation Resume）。
@@ -249,3 +257,7 @@ scripts/     Compose 隔离冒烟验证
 sql/init/    数据库低权限运行账号初始化
 docs/        补充设计与演示材料
 ```
+
+## License
+
+JMindOps is released under the [Apache License 2.0](LICENSE).
